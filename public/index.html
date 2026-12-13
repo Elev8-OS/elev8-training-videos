@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>elev8 Suite · Schulungsvideos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23F6BB12'/><text x='16' y='23' font-family='Arial' font-weight='bold' font-size='20' text-anchor='middle' fill='%23111111'>8</text></svg>">
+<style>
+@font-face{font-family:Inter;src:url(assets/Inter-Regular.otf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/Inter-SemiBold.otf);font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/Inter-Bold.otf);font-weight:700;font-display:swap}
+:root{--y:#F6BB12;--ink:#111111;--mut:#667085;--line:#E7E9EE;--bg:#F7F8FA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header img{height:36px;display:block}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.lang button{font:600 14px Inter,system-ui,sans-serif;border:0;background:none;padding:7px 16px;border-radius:999px;cursor:pointer;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--y);color:var(--ink)}
+.hero{padding:44px 0 8px}
+h1{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.hero p{color:var(--mut);margin-top:10px;max-width:640px}
+input{font:400 16px Inter,system-ui,sans-serif;width:100%;max-width:420px;margin-top:22px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+input:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+section{padding-top:36px;scroll-margin-top:72px}
+h2{font-size:21px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--y)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+video{width:100%;aspect-ratio:16/9;display:block;background:var(--ink)}
+.meta{display:flex;justify-content:space-between;gap:12px;padding:12px 16px 14px}
+.meta b{font-weight:600}
+.meta span{color:var(--mut);font-size:14px;white-space:nowrap}
+.none{display:none;padding:40px 0;color:var(--mut)}
+footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="assets/logo.svg" alt="elev8">
+<div class="lang" role="group" aria-label="Language"><button data-l="de">Deutsch</button><button data-l="en">English</button></div></div></header>
+<main class="wrap">
+<div class="hero"><h1 id="h"></h1><p id="sub"></p><input id="q" type="search"><nav id="nav"></nav></div>
+<div id="list"></div><p class="none" id="none"></p>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+const D=[{"de": "Einrichten", "en": "Set up", "items": [{"de": "Profil und Firmendaten", "en": "Profile and company details", "f": {"de": ["profile-and-company-details", 39], "en": ["profile-and-company-details", 36]}}, {"de": "Benutzer und Rollen", "en": "Users and roles", "f": {"de": ["users-and-roles", 42], "en": ["users-and-roles", 39]}}, {"de": "Branding", "en": "Branding", "f": {"de": ["branding", 33], "en": ["branding", 30]}}, {"de": "Stripe verbinden", "en": "Connect Stripe", "f": {"de": ["connect-stripe", 44], "en": ["connect-stripe", 40]}}]}, {"de": "Unterkünfte und Kanäle", "en": "Properties and channels", "items": [{"de": "Property einrichten", "en": "Set up a property", "f": {"de": ["set-up-a-property", 53], "en": ["set-up-a-property", 50]}}, {"de": "Mehrere Zimmer", "en": "Multiple rooms", "f": {"de": ["multiple-rooms", 53], "en": ["multiple-rooms", 49]}}, {"de": "Kanäle verbinden", "en": "Connect channels", "f": {"de": ["connect-channels", 54], "en": ["connect-channels", 68]}}, {"de": "Preise und Verfügbarkeit", "en": "Prices and availability", "f": {"de": ["prices-and-availability", 68], "en": ["prices-and-availability", 77]}}, {"de": "Smart Lock", "en": "Smart lock", "f": {"de": ["smart-lock", 58], "en": ["smart-lock", 53]}}]}, {"de": "Buchungen und Zahlungen", "en": "Bookings and payments", "items": [{"de": "Buchung anlegen", "en": "Create a booking", "f": {"de": ["create-a-booking", 78], "en": ["create-a-booking", 69]}}, {"de": "Buchung verlängern", "en": "Extend a booking", "f": {"de": ["extend-a-booking", 49], "en": ["extend-a-booking", 47]}}, {"de": "Buchung verschieben", "en": "Move a booking", "f": {"de": ["move-a-booking", 60], "en": ["move-a-booking", 52]}}, {"de": "Buchung stornieren", "en": "Cancel a booking", "f": {"de": ["cancel-a-booking", 40], "en": ["cancel-a-booking", 38]}}, {"de": "Zahlungslink senden", "en": "Send a payment link", "f": {"de": ["send-a-payment-link", 44], "en": ["send-a-payment-link", 42]}}, {"de": "Ortstaxe", "en": "City tax", "f": {"de": ["city-tax", 65], "en": ["city-tax", 62]}}]}, {"de": "Gäste", "en": "Guests", "items": [{"de": "Gästeguide", "en": "Guest guide", "f": {"de": ["guest-guide", 47], "en": ["guest-guide", 40]}}, {"de": "Automatische Nachrichten", "en": "Automatic messages", "f": {"de": ["automatic-messages", 38], "en": ["automatic-messages", 29]}}, {"de": "ElevAI", "en": "ElevAI", "f": {"de": ["elevai", 54], "en": ["elevai", 49]}}, {"de": "Inbox", "en": "Inbox", "f": {"de": ["inbox", 56], "en": ["inbox", 51]}}, {"de": "Upsells", "en": "Upsells", "f": {"de": ["upsells", 55], "en": ["upsells", 48]}}, {"de": "Bewertungen", "en": "Reviews", "f": {"de": ["reviews", 26], "en": ["reviews", 22]}}]}, {"de": "Betrieb und Meldewesen", "en": "Operations and guest registration", "items": [{"de": "Reinigung planen", "en": "Plan cleaning", "f": {"de": ["plan-cleaning", 54], "en": ["plan-cleaning", 47]}}, {"de": "Aufgaben", "en": "Tasks", "f": {"de": ["tasks", 55], "en": ["tasks", 51]}}, {"de": "AVS Meldeschein", "en": "AVS guest registration", "f": {"de": ["avs-guest-registration", 58], "en": ["avs-guest-registration", 54]}}, {"de": "Feratel", "en": "Feratel", "f": {"de": ["feratel", 58], "en": ["feratel", 54]}}]}, {"de": "Direktbuchungen und Auswertungen", "en": "Direct bookings and insights", "items": [{"de": "Buchungswidget", "en": "Booking widget", "f": {"de": ["booking-widget", 56], "en": ["booking-widget", 47]}}, {"de": "Website erstellen", "en": "Create a website", "f": {"de": ["create-a-website", 63], "en": ["create-a-website", 56]}}, {"de": "Auswertungen", "en": "Analytics", "f": {"de": ["analytics", 47], "en": ["analytics", 43]}}]}];
+const T={de:{h:'Schulungsvideos',sub:'Kurze Anleitungen zur elev8 Suite, Schritt für Schritt erklärt.',q:'Video suchen',none:'Kein Video gefunden.',foot:'elev8 Suite · Alle Aufnahmen zeigen Demodaten.',t:'elev8 Suite · Schulungsvideos'},
+en:{h:'Training videos',sub:'Short step-by-step guides for the elev8 Suite.',q:'Search videos',none:'No video found.',foot:'elev8 Suite · All recordings show demo data.',t:'elev8 Suite · Training videos'}};
+const $=i=>document.getElementById(i);
+let L=new URLSearchParams(location.search).get('lang');
+if(L!=='de'&&L!=='en')L=(navigator.language||'').startsWith('de')?'de':'en';
+const time=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function draw(){
+  const t=T[L];document.documentElement.lang=L;document.title=t.t;
+  $('h').textContent=t.h;$('sub').textContent=t.sub;$('q').placeholder=t.q;$('q').setAttribute('aria-label',t.q);$('none').textContent=t.none;$('foot').textContent=t.foot;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('nav').innerHTML=D.map((c,i)=>`<a href="#c${i}">${c[L]}</a>`).join('');
+  $('list').innerHTML=D.map((c,i)=>`<section id="c${i}"><h2>${c[L]}</h2><div class="grid">${c.items.map(v=>{const[s,d]=v.f[L];return `<article class="card" data-n="${v[L].toLowerCase()}"><video controls playsinline preload="none" poster="posters/${L}/${s}.jpg" src="videos/${L}/${s}.mp4"></video><div class="meta"><b>${v[L]}</b><span>${time(d)}</span></div></article>`}).join('')}</div></section>`).join('');
+  filter();
+}
+function filter(){
+  const q=$('q').value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('section').forEach(s=>{let m=0;s.querySelectorAll('.card').forEach(c=>{const on=c.dataset.n.includes(q);c.style.display=on?'':'none';if(on)m++});s.style.display=m?'':'none';n+=m});
+  $('none').style.display=n?'none':'block';
+}
+$('q').addEventListener('input',filter);
+document.querySelector('.lang').addEventListener('click',e=>{const l=e.target.dataset.l;if(!l)return;L=l;history.replaceState(null,'','?lang='+l);draw()});
+document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true);
+draw();
+</script>
+</body>
+</html>
